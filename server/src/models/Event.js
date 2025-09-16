@@ -14,7 +14,7 @@ const Event = sequelize.define('Event', {
 
 module.exports = Event;*/
 
-const { DataTypes } = require("sequelize");
+/*const { DataTypes } = require("sequelize");
 const sequelize = require("../config/db");
 
 const Event = sequelize.define("Event", {
@@ -25,5 +25,30 @@ const Event = sequelize.define("Event", {
   date: { type: DataTypes.DATE, defaultValue: DataTypes.NOW }
 });
 
-module.exports = Event;
+module.exports = Event;*/
+
+const { DataTypes } = require("sequelize");
+const sequelize = require("../config/db");
+
+const Event = sequelize.define(
+  "Event",
+  {
+    event_id: {
+      type: DataTypes.BIGINT,
+      primaryKey: true,
+      autoIncrement: true
+    },
+    title:       { type: DataTypes.STRING(200), allowNull: false },
+    description: { type: DataTypes.TEXT, allowNull: true },
+    location:    { type: DataTypes.STRING(200), allowNull: true },
+    starts_at:   { type: DataTypes.DATE, allowNull: false },
+    ends_at:     { type: DataTypes.DATE, allowNull: true }
+  },
+  {
+    tableName: "events",
+    timestamps: false
+  }
+);
+
+module.exports = Event;
 

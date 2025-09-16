@@ -1,14 +1,26 @@
-const { DataTypes } = require('sequelize');
-const { sequelize } = require('../config/db');
+const { DataTypes } = require("sequelize");
+const sequelize = require("../config/db");
 
-const Donation = sequelize.define('Donation', {
-  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-  user_id: { type: DataTypes.INTEGER, allowNull: true },
-  amount_cents: { type: DataTypes.INTEGER, allowNull: false },
-  currency: { type: DataTypes.STRING, defaultValue: 'usd' },
-  stripe_pi_id: { type: DataTypes.STRING },
-  status: { type: DataTypes.STRING },
-  receipt_email: { type: DataTypes.STRING },
-}, { tableName: 'donations', timestamps: true });
+const Member = sequelize.define(
+  "Member",
+  {
+    member_id: {
+      type: DataTypes.BIGINT,
+      primaryKey: true,
+      autoIncrement: true
+    },
+    first_name: { type: DataTypes.STRING(100), allowNull: false },
+    last_name:  { type: DataTypes.STRING(100), allowNull: false },
+    email:      { type: DataTypes.STRING(255), allowNull: true, unique: true },
+    phone:      { type: DataTypes.STRING(30), allowNull: true },
+    address:    { type: DataTypes.TEXT, allowNull: true },
+    joined_at:  { type: DataTypes.DATE, allowNull: true, defaultValue: DataTypes.NOW }
+  },
+  {
+    tableName: "members",
+    timestamps: false
+  }
+);
 
-module.exports = Donation;
+module.exports = Member;
+

@@ -35,32 +35,19 @@ const sequelize = new Sequelize({
 });
 
 module.exports = sequelize;*/
+const { Sequelize } = require("sequelize");
+require("dotenv").config();
 
+const sequelize = new Sequelize(
+  process.env.DB_NAME || "church_db",
+  process.env.DB_USER || "postgres",
+  process.env.DB_PASS || "",
+  {
+    host: process.env.DB_HOST || "localhost",
+    port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 5432,
+    dialect: "postgres",
+    logging: false
+  }
+);
 
-import { Sequelize } from "sequelize";
-import dotenv from "dotenv";
-
-dotenv.config(); // li .env
-
-const sequelize = new Sequelize(process.env.DATABASE_URL, {
-  dialect: "postgres",
-  logging: false, // retire SQL logs
-});
-
-export default sequelize;
-
-// src/config/db.js
-/*import { Sequelize } from "sequelize";
-import dotenv from "dotenv";
-
-dotenv.config();
-
-const sequelize = new Sequelize(process.env.DATABASE_URL, {
-  dialect: "postgres",
-  logging: false,
-});
-
-export default sequelize;*/
-
-
-
+module.exports = sequelize;

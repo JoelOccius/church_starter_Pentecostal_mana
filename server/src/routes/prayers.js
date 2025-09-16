@@ -1,5 +1,5 @@
 const express = require('express');
-const Prayer = require('../models/Prayer');
+const Prayer = require('../models/prayer');
 const { requireRole } = require('../middleware/auth');
 const router = express.Router();
 
